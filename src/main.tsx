@@ -43,7 +43,7 @@ function ServiceEntry() {
   }, []);
 
   useEffect(() => {
-    if (account && !ticketFromBot) void portal({ action: 'service:opened', target: 'solver' }).catch(() => {});
+    if (account) void portal({ action: 'service:opened', target: 'solver' }).catch(() => {});
   }, [account]);
 
   async function login(event: FormEvent<HTMLFormElement>) {
