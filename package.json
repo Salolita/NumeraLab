@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
-    "@ieaum/platform": "https://codeload.github.com/Salolita/ieaum/tar.gz/64d9da8b302246242998224e6d393033c26de390",
+    "@ieaum/platform": "https://codeload.github.com/Salolita/ieaum/tar.gz/e44050668ba2d2297b95d1a6f0429d537fe0221d",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
     "dotenv": "^17.2.3",
