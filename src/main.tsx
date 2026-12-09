@@ -1,3 +1,4 @@
+import {observeServiceTime} from '@ieaum/platform/service-time';
 import {createRoot} from 'react-dom/client';
 import {useEffect, useState, type FormEvent} from 'react';
 import App from './App.tsx';
@@ -43,7 +44,11 @@ function ServiceEntry() {
   }, []);
 
   useEffect(() => {
-    if (account) void portal({ action: 'service:opened', target: 'solver' }).catch(() => {});
+    if (!account) return;
+    void portal({ action: 'service:opened', target: 'solver' }).catch(() => {});
+    return observeServiceTime(baseline => {
+      void portal({ action: 'service:time', target: 'solver', baseline }).catch(() => {});
+    });
   }, [account]);
 
   async function login(event: FormEvent<HTMLFormElement>) {
